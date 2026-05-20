@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Clock</title>
+    <style>
+        body {
+            background: #020406;
+            color: #58a6ff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .clock-box {
+            text-align: center;
+            padding: 30px 60px;
+            background: rgba(13, 17, 23, 0.8);
+            border: 2px solid #f85149;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(248, 81, 73, 0.3);
+        }
+        #time {
+            font-size: 60px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #58a6ff;
+        }
+        #date {
+            color: #8b949e;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="clock-box">
+    <div id="time">00:00:00</div>
+    <div id="date">YUKLANMOQDA...</div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        const timeStr = now.toTimeString().split(' ')[0];
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        const dateStr = now.toLocaleDateString('uz-UZ', options);
+        
+        document.getElementById('time').innerText = timeStr;
+        document.getElementById('date').innerText = dateStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
